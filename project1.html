@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Search</title>
+</head>
+
+<body>
+
+    <h1>URL Search</h1>
+
+    <p>Enter website URL:</p>
+
+    <input type="text" id="urlInput" placeholder="example.com">
+    <button onclick="openWebsite()">Search</button>
+
+    <script>
+        function openWebsite() {
+            let url = document.getElementById("urlInput").value;
+
+            // If user doesn't type http or https, add it automatically
+            if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                url = "https://" + url;
+            }
+
+            window.open(url, "_blank");
+        }
+    </script>
+
+</body>
+
+</html>
